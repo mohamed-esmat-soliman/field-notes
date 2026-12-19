@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Field Notes — an offline-first notebook</title>
+<meta name="description" content="An installable, offline-first notes app: notes live in IndexedDB on your device, the app shell is cached by a service worker, and everything works with no network." />
+<meta name="theme-color" content="#f6f4ef" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Field Notes" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip" href="#editor">Skip to the editor</a>
+
+<header class="appbar">
+  <div class="appbar__brand">
+    <img src="icons/icon-192.png" alt="" width="28" height="28" class="appbar__logo" />
+    <h1>Field Notes</h1>
+  </div>
+
+  <div class="appbar__actions">
+    <span class="net" id="net" data-state="online"><i></i><span id="net-label">Online</span></span>
+    <button class="icon-btn" id="install" type="button" hidden>Install</button>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch colour theme" title="Switch theme">&#9789;</button>
+  </div>
+</header>
+
+<div class="update-banner" id="update-banner" hidden>
+  <p>A new version of Field Notes is ready.</p>
+  <button class="btn btn--small" id="reload" type="button">Reload</button>
+  <button class="btn btn--small btn--quiet" id="dismiss-update" type="button">Later</button>
+</div>
+
+<main class="app">
+  <aside class="list-pane" aria-label="Notes">
+    <div class="list-head">
+      <label class="search">
+        <span class="sr-only">Search notes</span>
+        <input id="search" type="search" placeholder="Search notes" autocomplete="off" />
+      </label>
+      <button class="btn btn--primary" id="new" type="button" title="New note (N)">New</button>
+    </div>
+
+    <div class="tag-filter" id="tag-filter" hidden>
+      <button class="chip" type="button" data-tag="">All</button>
+    </div>
+
+    <ul class="notes" id="notes"></ul>
+
+    <div class="list-empty" id="list-empty" hidden>
+      <p><strong>No notes yet.</strong></p>
+      <p>Press <kbd>N</kbd> or tap New. Everything stays on this device.</p>
+    </div>
+
+    <footer class="list-foot">
+      <button class="link-btn" id="export" type="button">Export</button>
+      <button class="link-btn" id="import" type="button">Import</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden />
+      <span class="storage" id="storage" title="Storage used by this app">Storage —</span>
+    </footer>
+  </aside>
+
+  <section class="editor-pane" id="editor" aria-label="Note editor">
+    <div class="editor-toolbar">
+      <button class="icon-btn only-narrow" id="back" type="button" aria-label="Back to the list">&#8592;</button>
+      <button class="icon-btn" id="pin" type="button" aria-pressed="false" aria-label="Pin note" title="Pin note">&#9734;</button>
+      <span class="editor-toolbar__spacer"></span>
+      <span class="save-state" id="save-state" aria-live="polite">Saved</span>
+      <button class="icon-btn" id="delete" type="button" aria-label="Delete note" title="Delete note">&#128465;</button>
+    </div>
+
+    <div class="editor-body" id="editor-body">
+      <input class="note-title" id="title" type="text" placeholder="Untitled note" autocomplete="off" aria-label="Note title" />
+      <textarea class="note-body" id="body" placeholder="Write something worth keeping. It saves as you type, and it works with no connection." aria-label="Note body"></textarea>
+      <div class="editor-meta">
+        <label class="tags-field">
+          <span>Tags</span>
+          <input id="tags" type="text" placeholder="work, idea, recipe" autocomplete="off" />
+        </label>
+        <span class="wordcount" id="wordcount">0 words</span>
+      </div>
+    </div>
+
+    <div class="editor-empty" id="editor-empty">
+      <p><strong>Nothing selected.</strong></p>
+      <p>Pick a note on the left, or start a new one.</p>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toast-text"></span>
+  <button class="link-btn" id="toast-action" type="button" hidden></button>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
